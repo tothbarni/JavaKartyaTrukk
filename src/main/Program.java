@@ -41,4 +41,14 @@ public class Program {
         }
     }
     
+    private static int beker() {
+        boolean jo;
+        int oszlop;
+        do {
+            System.out.println("\nMelyik oszlop (1-3): ");
+            oszlop = SC.nextInt();
+            jo = oszlop >= 1 && oszlop <= 3;
+        } while (!jo);
+        return oszlop;
+    }
 }
