@@ -1,14 +1,24 @@
-
 package main;
 
 import java.util.Scanner;
 
-public class Program {
+public class Main {
     static final Scanner SC = new Scanner(System.in);
     static String[] pakli = new String[22];
 
     public static void main(String[] args) {
+        indito();
+    }
+
+    private static void indito() {
         osszeallit();
+        
+        for (int i = 0; i < 3; i++) {
+            kirak();
+            beker();
+            kever();
+        }
+        
     }
 
     private static void osszeallit() {
@@ -36,7 +46,7 @@ public class Program {
             System.out.print(pakli[i] + "\t");
 
             if ((i + 1) % 3 == 0) {
-                System.out.println();
+                System.out.println(); 
             }
         }
     }
@@ -51,4 +61,14 @@ public class Program {
         } while (!jo);
         return oszlop;
     }
+
+    private static void kever() {
+        
+    }
+    
+    private static void melyikVolt() {
+        System.out.println("A gondolt lap: " + pakli[11]);
+    }
 }
+
+
