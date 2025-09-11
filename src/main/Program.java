@@ -58,7 +58,7 @@ public class Program {
     }
 
     private static void kever(int oszlop) {
-        String[] uj = new String[21];
+        String[] uj = new String[22];
         switch (oszlop) {
             case 1 -> {
                 for (int i = 1; i <= 7; i++) {
@@ -74,13 +74,7 @@ public class Program {
                     uj[i - 1 + 14] = pakli[21 - (i - 1) * 3 - 1];
                 }
             }
-            case 3 -> {
-                for (int i = 1; i <= 7; i++) {
-                    uj[i - 1] = pakli[19 - (i - 1) * 3];
-                    uj[i - 1 + 14] = pakli[21 - (i - 1) * 3 - 1];
-                    uj[i - 1 + 7] = pakli[20 - (i - 1) * 3];
-                }
-            }
+            
         }
 
     }
