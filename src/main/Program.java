@@ -1,10 +1,8 @@
 package main;
-
 import java.util.Scanner;
-
 public class Program {
     static final Scanner SC = new Scanner(System.in);
-    static String[] pakli = new String[22];
+    static String[] pakli = new String[21];
     
     public static void main(String[] args) {
         indito();
@@ -39,11 +37,12 @@ public class Program {
     
     private static void kirak() {
         System.out.println("\nKártyák oszlopokban:");
-        for (int i = 0; i < pakli.length; i++) {
-            System.out.print(pakli[i] + "\t");
-            if ((i + 1) % 3 == 0) {
-                System.out.println();
+        System.out.println("1. oszlop\t2. oszlop\t3. oszlop");
+        for (int sor = 0; sor < 7; sor++) {
+            for (int oszlop = 0; oszlop < 3; oszlop++) {
+                System.out.print(pakli[sor * 3 + oszlop] + "\t\t");
             }
+            System.out.println();
         }
     }
     
@@ -59,37 +58,42 @@ public class Program {
     }
     
     private static void kever(int oszlop) {
-        String[] uj = new String[22];
-        switch (oszlop) {
-            case 1 -> {
-                for (int i = 1; i <= 7; i++) {
-                    uj[i] = pakli[20 - (i - 1) * 3];
-                    uj[i + 7] = pakli[19 - (i - 1) * 3];
-                    uj[i + 14] = pakli[21 - (i - 1) * 3];
-                }
-            }
-            case 2 -> {
-                for (int i = 1; i <= 7; i++) {
-                    uj[i] = pakli[19 - (i - 1) * 3];
-                    uj[i + 7] = pakli[20 - (i - 1) * 3];
-                    uj[i + 14] = pakli[21 - (i - 1) * 3];
-                }
-            }
-            case 3 -> {
-                for (int i = 1; i <= 7; i++) {
-                    uj[i] = pakli[19 - (i - 1) * 3];
-                    uj[i + 14] = pakli[21 - (i - 1) * 3];
-                    uj[i + 7] = pakli[20 - (i - 1) * 3];
-                }
-            }
+        String[] uj = new String[21];
+        
+        String[] oszlop1 = new String[7];
+        String[] oszlop2 = new String[7];
+        String[] oszlop3 = new String[7];
+        
+        for (int i = 0; i < 7; i++) {
+            oszlop1[i] = pakli[i * 3];
+            oszlop2[i] = pakli[i * 3 + 1];
+            oszlop3[i] = pakli[i * 3 + 2];
         }
         
+        int index = 0;
+        switch (oszlop) {
+            case 1 -> {
+                for (int i = 0; i < 7; i++) uj[index++] = oszlop2[i];
+                for (int i = 0; i < 7; i++) uj[index++] = oszlop1[i];
+                for (int i = 0; i < 7; i++) uj[index++] = oszlop3[i];
+            }
+            case 2 -> {
+                for (int i = 0; i < 7; i++) uj[index++] = oszlop1[i];
+                for (int i = 0; i < 7; i++) uj[index++] = oszlop2[i];
+                for (int i = 0; i < 7; i++) uj[index++] = oszlop3[i];
+            }
+            case 3 -> {
+                for (int i = 0; i < 7; i++) uj[index++] = oszlop1[i];
+                for (int i = 0; i < 7; i++) uj[index++] = oszlop3[i];
+                for (int i = 0; i < 7; i++) uj[index++] = oszlop2[i];
+            }
+        }
         for (int i = 0; i < pakli.length; i++) {
             pakli[i] = uj[i];
         }
     }
          
     private static void melyikVolt() {
-        System.out.print("\n🎩 A gondolt kártya: " + pakli[10]);
+        System.out.println("\n🎩 A gondolt kártya: " + pakli[10]);
     }
 }
